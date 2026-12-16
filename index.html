@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding of Bulan & Lee</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #526b58;
+  --dark: #293d30;
+  --sage: #a9b8a3;
+  --cream: #f7f5ed;
+  --gold: #b59b68;
+  --white: #fffefa;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button { font: inherit; cursor: pointer; }
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(20,42,29,.38),rgba(20,42,29,.65)),
+    url('images/foto-bulan-lee.jpg') center/cover no-repeat;
+  transform: scale(1.04);
+  animation: zoom 12s ease-in-out infinite alternate;
+}
+
+@keyframes zoom {
+  to { transform: scale(1.13); }
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  max-width: 480px;
+  padding: 30px 20px;
+}
+
+.cover-kicker {
+  letter-spacing: 5px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.cover h1 {
+  font-size: clamp(55px, 12vw, 82px);
+  line-height: .95;
+  margin: 24px 0;
+  color: #fffdf4;
+}
+
+.cover h1 span {
+  display: block;
+  font-size: 30px;
+  color: #d8c69b;
+  margin: 12px;
+}
+
+.cover-date {
+  letter-spacing: 3px;
+  font-size: 11px;
+  margin: 25px 0;
+}
+
+.open-btn {
+  padding: 15px 30px;
+  border: 1px solid rgba(255,255,255,.8);
+  color: white;
+  background: rgba(255,255,255,.1);
+  border-radius: 40px;
+  letter-spacing: 2px;
+  font-size: 10px;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  background: white;
+  color: var(--dark);
+}
+
+.cover.closed {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.section {
+  padding: 85px 22px;
+  text-align: center;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+.eyebrow {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+}
+
+.section h2 {
+  font-size: clamp(42px, 8vw, 62px);
+  margin: 15px 0;
+  color: var(--green);
+}
+
+.intro {
+  font-size: 13px;
+  line-height: 2;
+  max-width: 550px;
+  margin: 20px auto;
+  color: #68766a;
+}
+
+.botanical {
+  color: var(--sage);
+  font-size: 34px;
+  margin: 20px;
+}
+
+.names {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 10vw, 76px);
+  line-height: 1;
+  color: var(--green);
+}
+
+.names span {
+  display: block;
+  font-size: 30px;
+  color: var(--gold);
+  margin: 8px;
+}
+
+.photo-frame {
+  max-width: 480px;
+  margin: 35px auto;
+  padding: 9px;
+  border: 1px solid #c5cbbd;
+  background: #fffefa;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 510px;
+  object-fit: cover;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  background: white;
+  border: 1px solid #e0e4d9;
+  padding: 18px 14px;
+  min-width: 75px;
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  color: var(--green);
+}
+
+.time-box small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #788475;
+}
+
+.event-section {
+  background: #e9eee5;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.event-card {
+  background: var(--white);
+  padding: 28px 16px;
+  border: 1px solid #dce3d8;
+}
+
+.event-card h3 {
+  font-size: 29px;
+  color: var(--green);
+  margin: 8px 0;
+}
+
+.event-card p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #68766a;
+}
+
+.outline-btn {
+  display: inline-block;
+  text-decoration: none;
+  border: 1px solid var(--green);
+  color: var(--green);
+  padding: 12px 23px;
+  margin-top: 15px;
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 35px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+.gallery img:first-child {
+  grid-column: span 2;
+  height: 340px;
+}
+
+.rsvp-section {
+  background: #e9eee5;
+}
+
+.rsvp-form {
+  max-width: 440px;
+  margin: 30px auto 0;
+  text-align: left;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0 15px;
+  border: 1px solid #d5ddd1;
+  background: white;
+  font: inherit;
+  font-size: 12px;
+  color: var(--dark);
+}
+
+.rsvp-form label {
+  font-size: 11px;
+  color: var(--green);
+}
+
+.submit-btn {
+  width: 100%;
+  border: 0;
+  padding: 15px;
+  background: var(--green);
+  color: white;
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.gift-box {
+  background: white;
+  max-width: 440px;
+  margin: 30px auto 0;
+  padding: 30px 20px;
+  border: 1px solid #e2e6dc;
+}
+
+.gift-box h3 {
+  font-size: 30px;
+  color: var(--green);
+}
+
+.gift-details {
+  display: none;
+  margin-top: 25px;
+  text-align: left;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.gift-details.show { display: block; }
+
+.account {
+  border-top: 1px solid #e4e8df;
+  padding: 15px 0;
+}
+
+.copy-btn {
+  padding: 8px 14px;
+  border: 0;
+  background: #e9eee5;
+  color: var(--green);
+  font-size: 10px;
+}
+
+.footer {
+  background: var(--dark);
+  color: #f5f2e8;
+  padding: 65px 20px;
+  text-align: center;
+}
+
+.footer h2 {
+  font-size: 48px;
+  margin: 12px;
+}
+
+.footer p {
+  font-size: 11px;
+  color: #d2d9ce;
+  line-height: 2;
+}
+
+@media(max-width:600px) {
+  .section { padding: 65px 18px; }
+  .event-grid { grid-template-columns: 1fr; }
+  .photo-frame img { height: 420px; }
+  .gallery img { height: 180px; }
+  .gallery img:first-child { height: 260px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-content">
+    <div class="cover-kicker">The Wedding Celebration</div>
+    <h1>Bulan <span>&</span> Lee</h1>
+    <p class="cover-date">SAVE OUR SPECIAL DAY</p>
+    <p style="font-size:12px;margin-bottom:25px">
+      Kepada Yth. Bapak/Ibu/Saudara/i
+    </p>
+    <button class="open-btn" onclick="openInvitation()">
+      ✦ BUKA UNDANGAN ✦
+    </button>
+  </div>
+</div>
+
+<main>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Together With Our Families</p>
+    <div class="botanical">❧</div>
+    <p class="intro">
+      Dengan penuh rasa syukur dan kebahagiaan,
+      kami mengundang Anda untuk menjadi bagian
+      dari hari istimewa dalam perjalanan cinta kami.
+    </p>
+    <div class="names">
+      Bulan
+      <span>&</span>
+      Lee
+    </div>
+    <div class="photo-frame">
+      <img src="images/foto-utama.jpg" alt="Bulan dan Lee">
+    </div>
+    <p class="eyebrow">A beautiful beginning</p>
+    <h2>Our Wedding Day</h2>
+    <p class="intro">Tanggal dan tempat akan menjadi kenangan
+      yang indah untuk kita rayakan bersama.</p>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="section" style="background:#f0f1e9">
+  <div class="container">
+    <p class="eyebrow">Counting The Days</p>
+    <h2>Our Special Day</h2>
+    <div class="countdown">
+      <div class="time-box"><strong id="days">00</strong><small>DAYS</small></div>
+      <div class="time-box"><strong id="hours">00</strong><small>HOURS</small></div>
+      <div class="time-box"><strong id="minutes">00</strong><small>MINUTES</small></div>
+      <div class="time-box"><strong id="seconds">00</strong><small>SECONDS</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENT -->
+<section class="section event-section">
+  <div class="container">
+    <p class="eyebrow">The Celebration</p>
+    <h2>Wedding Details</h2>
+    <div class="event-grid">
+      <div class="event-card">
+        <div class="botanical">❀</div>
+        <h3>Akad Nikah</h3>
+        <p>
+          Hari, tanggal akan ditambahkan<br>
+          Pukul 09.00 WIB – selesai<br>
+          Lokasi acara akan ditambahkan
+        </p>
+      </div>
+      <div class="event-card">
+        <div class="botanical">❧</div>
+        <h3>Reception</h3>
+        <p>
+          Hari, tanggal akan ditambahkan<br>
+          Pukul 11.00 WIB – selesai<br>
+          Lokasi acara akan ditambahkan
+        </p>
+      </div>
+    </div>
+    <a class="outline-btn" href="#" target="_blank">
+      OPEN GOOGLE MAPS
+    </a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Captured Moments</p>
+    <h2>Our Gallery</h2>
+    <p class="intro">Every picture tells a story of love.</p>
+    <div class="gallery">
+      <img src="images/gallery-1.jpg" alt="Gallery 1">
+      <img src="images/gallery-2.jpg" alt="Gallery 2">
+      <img src="images/gallery-3.jpg" alt="Gallery 3">
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="section rsvp-section">
+  <div class="container">
+    <p class="eyebrow">Kindly Respond</p>
+    <h2>RSVP</h2>
+    <p class="intro">
+      Kehadiran dan doa restu Anda merupakan
+      kebahagiaan bagi kami.
+    </p>
+
+    <form class="rsvp-form" onsubmit="sendRSVP(event)">
+      <label>Nama lengkap</label>
+      <input id="guestName" required placeholder="Nama Anda">
+
+      <label>Konfirmasi kehadiran</label>
+      <select id="attendance">
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak dapat hadir">Tidak dapat hadir</option>
+      </select>
+
+      <label>Jumlah tamu</label>
+      <select id="guestCount">
+        <option>1 orang</option>
+        <option>2 orang</option>
+        <option>3 orang</option>
+      </select>
+
+      <label>Ucapan dan doa</label>
+      <textarea id="message" rows="4"
+        placeholder="Tuliskan ucapan untuk Bulan & Lee"></textarea>
+
+      <button class="submit-btn" type="submit">
+        KIRIM KONFIRMASI
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">A Little Gift</p>
+    <h2>Wedding Gift</h2>
+    <p class="intro">
+      Doa dan kehadiran Anda adalah hadiah terindah.
+      Bagi yang ingin berbagi tanda kasih, kami menyediakan:
+    </p>
+
+    <div class="gift-box">
+      <div class="botanical">♡</div>
+      <h3>Send Your Love</h3>
+      <button class="outline-btn" onclick="toggleGift()">
+        SEND GIFT
+      </button>
+
+      <div class="gift-details" id="giftDetails">
+        <div class="account">
+          <strong>BANK BCA</strong><br>
+          Nomor rekening: 0000000000<br>
+          Atas nama: Bulan<br>
+          <button class="copy-btn"
+            onclick="copyAccount('0000000000')">
+            SALIN NOMOR
+          </button>
+        </div>
+        <div class="account">
+          <strong>BANK BRI</strong><br>
+          Nomor rekening: 0000000000<br>
+          Atas nama: Lee<br>
+          <button class="copy-btn"
+            onclick="copyAccount('0000000000')">
+            SALIN NOMOR
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="botanical">❧</div>
+  <p>THANK YOU FOR BEING PART OF OUR STORY</p>
+  <h2>Bulan & Lee</h2>
+  <p>With love and gratitude.</p>
+</footer>
+
+</main>
+
+<script>
+// GANTI TANGGAL INI DENGAN TANGGAL ACARA
+const weddingDate = new Date("2027-12-20T09:00:00+07:00").getTime();
+
+// GANTI NOMOR INI DENGAN NOMOR WHATSAPP PEMILIK
+const whatsappNumber = "6281234567890";
+
+function openInvitation() {
+  document.getElementById("cover").classList.add("closed");
+  window.scrollTo(0,0);
+}
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id =>
+      document.getElementById(id).textContent = "00"
+    );
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor((distance % 86400000) / 3600000);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance % 3600000) / 60000);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance % 60000) / 1000);
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+function sendRSVP(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("guestName").value;
+  const attendance = document.getElementById("attendance").value;
+  const count = document.getElementById("guestCount").value;
+  const message = document.getElementById("message").value;
+
+  const text =
+    `RSVP BULAN & LEE%0A` +
+    `Nama: ${encodeURIComponent(name)}%0A` +
+    `Kehadiran: ${encodeURIComponent(attendance)}%0A` +
+    `Jumlah: ${encodeURIComponent(count)}%0A` +
+    `Ucapan: ${encodeURIComponent(message)}`;
+
+  window.open(
+    `https://wa.me/${whatsappNumber}?text=${text}`,
+    "_blank"
+  );
+}
+
+function toggleGift() {
+  document.getElementById("giftDetails").classList.toggle("show");
+}
+
+function copyAccount(number) {
+  navigator.clipboard.writeText(number)
+    .then(() => alert("Nomor rekening berhasil disalin!"))
+    .catch(() => alert("Silakan salin nomor rekening secara manual."));
+}
+</script>
+
+</body>
+</html>
